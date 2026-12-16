@@ -902,6 +902,29 @@ code {
   margin-top: 24px;
 }
 
+.lesson-points {
+  display: grid;
+  gap: 30px;
+  margin-top: 26px;
+}
+
+.lesson-point + .lesson-point {
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.lesson-point .tutorial-lead {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--text);
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+.lesson-point .example-list {
+  margin-top: 16px;
+}
+
 .example {
   padding: 16px;
   border: 1px solid var(--border);

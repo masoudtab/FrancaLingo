@@ -493,15 +493,22 @@
         </header>`;
     } else if (page.kind === "concept") {
       const concept = page.concept;
-      const examples = (concept.examples || []).map(renderExample).join("");
+      const points = (concept.points || [])
+        .map(
+          (point, index) => `
+        <section class="lesson-point">
+          <p class="tutorial-lead">${prose(point.explanation)}</p>
+          <div class="example-list">${renderExample(point.example, index)}</div>
+        </section>`
+        )
+        .join("");
 
       body = `
         <header class="tutorial-page-head">
           <span class="eyebrow">Étape ${page.index + 1} sur ${(intro.concepts || []).length}</span>
           <h2>${esc(concept.name)}</h2>
-          <p class="tutorial-lead">${prose(concept.explanation)}</p>
         </header>
-        <div class="example-list">${examples}</div>`;
+        <div class="lesson-points">${points}</div>`;
     } else {
       body = `
         <header class="tutorial-page-head">
